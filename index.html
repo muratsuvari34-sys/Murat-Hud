@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>By Murat HUD - Universal Icon Edition</title>
+    <style>
+        body, html {
+            background-color: #000000 !important;
+            color: #ffffff;
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: "Lucida Console", Monaco, monospace;
+        }
+
+        /* ANA TAŞIYICI - PC/EXPLORER İÇİN SABİT */
+        .center-wrapper {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 700px; height: 480px;
+            margin-top: -240px;
+            margin-left: -350px;
+            text-align: center;
+        }
+
+        .logo-murat {
+            color: #ff3b30;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 12px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hud-border {
+            border: 1px solid #1d3557;
+            padding: 50px 40px;
+            position: relative;
+            background-color: #050505;
+        }
+
+        /* KÖŞE BRAKETLERİ */
+        .c { position: absolute; width: 30px; height: 30px; border: 4px solid #ff3b30; }
+        .tl { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+        .tr { top: -4px; right: -4px; border-left: 0; border-bottom: 0; }
+        .bl { bottom: -4px; left: -4px; border-right: 0; border-top: 0; }
+        .br { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+
+        .box { display: none; }
+        .active { display: block; }
+
+        /* YAZI STİLLERİ */
+        .time-text { font-size: 130px; font-weight: bold; letter-spacing: -5px; }
+        .date-text { font-size: 55px; font-weight: bold; letter-spacing: 4px; }
+        .day-label { color: #ff3b30; font-size: 28px; margin-top: 15px; display: block; letter-spacing: 10px; font-weight: bold; }
+        .temp-text { font-size: 90px; font-weight: bold; color: #ffffff; }
+
+        /* CSS TABANLI BEYAZ İKONLAR (EXPLORER DOSTU) */
+        .icon-div { height: 80px; margin: 15px 0; position: relative; }
+        
+        .ico-sunny { width: 50px; height: 50px; border: 3px solid #fff; border-radius: 50%; margin: 0 auto; box-shadow: 0 0 15px #fff; }
+        
+        .ico-cloudy { width: 60px; height: 30px; border: 3px solid #fff; border-radius: 20px; margin: 20px auto; position: relative; }
+        .ico-cloudy:after { content:''; position: absolute; width: 30px; height: 30px; border: 3px solid #fff; border-radius: 50%; top: -18px; left: 12px; background: #050505; border-bottom: 0; }
+        
+        .ico-rainy { width: 60px; height: 30px; border: 3px solid #fff; border-radius: 20px; margin: 10px auto; position: relative; }
+        .ico-rainy:after { content: '|||'; color: #fff; position: absolute; bottom: -25px; left: 15px; letter-spacing: 5px; font-weight: bold; font-family: Arial; }
+
+        .footer-info { color: #3a3a3c; font-size: 16px; margin-top: 15px; letter-spacing: 3px; font-weight: bold; }
+
+        /* MOBİL VE TABLET UYUMU (MODERN CİHAZLAR İÇİN) */
+        @media (max-width: 800px) {
+            .center-wrapper {
+                width: 90%; height: auto; margin: 0;
+                top: 50%; left: 50%;
+                transform: translate(-50%, -50%);
+                -webkit-transform: translate(-50%, -50%);
+            }
+            .hud-border { padding: 40px 20px; }
+            .time-text { font-size: 20vw; }
+            .date-text { font-size: 8vw; }
+            .temp-text { font-size: 15vw; }
+            .logo-murat { font-size: 6vw; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="center-wrapper">
+        <div class="logo-murat">BY MURAT</div>
+
+        <div class="hud-border">
+            <div class="c tl"></div><div class="c tr"></div>
+            <div class="c bl"></div><div class="c br"></div>
+
+            <!-- 1. SAAT -->
+            <div id="b1" class="box active">
+                <div class="time-text" id="clk">00:00</div>
+            </div>
+
+            <!-- 2. TARİH -->
+            <div id="b2" class="box">
+                <div class="date-text" id="dt">-- ----</div>
+                <div class="day-label" id="dy">--------</div>
+            </div>
+
+            <!-- 3. HAVA DURUMU + İKON -->
+            <div id="b3" class="box">
+                <div class="temp-text" id="tmp">-- C</div>
+                <div class="icon-div" id="icon-container"></div>
+                <div class="footer-info" id="cond-text">SYSTEM ACTIVE</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // ESKİ MOTORLAR İÇİN EN SADE JS
+        function updateAll() {
+            var now = new Date();
+            var h = now.getHours();
+            var m = now.getMinutes();
+            document.getElementById('clk').innerHTML = (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+
+            var months = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+            var days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+            
+            document.getElementById('dt').innerHTML = now.getDate() + " " + months[now.getMonth()];
+            document.getElementById('dy').innerHTML = days[now.getDay()];
+        }
+
+        function getTemp() {
+            try {
+                var xhr = new XMLHttpRequest();
+                // wttr.in'den durumu ve dereceyi çekiyoruz
+                xhr.open("GET", "https://wttr.in/?format=%C|%t", true);
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState == 4 && xhr.status == 200) {
+                        var res = xhr.responseText;
+                        var parts = res.split('|');
+                        var condition = parts[0].toLowerCase();
+                        var temp = parts[1].replace('+', '').replace('°', '').replace('C', '').trim();
+                        
+                        document.getElementById('tmp').innerHTML = temp + " C";
+                        document.getElementById('cond-text').innerHTML = parts[0].toUpperCase();
+
+                        // İkon Belirleme
+                        var iconHtml = '<div class="ico-cloudy"></div>'; // Varsayılan: Bulutlu
+                        if (condition.indexOf('sun') !== -1 || condition.indexOf('clear') !== -1) {
+                            iconHtml = '<div class="ico-sunny"></div>';
+                        } else if (condition.indexOf('rain') !== -1 || condition.indexOf('drizzle') !== -1 || condition.indexOf('showers') !== -1) {
+                            iconHtml = '<div class="ico-rainy"></div>';
+                        }
+                        document.getElementById('icon-container').innerHTML = iconHtml;
+                    }
+                };
+                xhr.send();
+            } catch (e) {}
+        }
+
+        var currentIdx = 1;
+        function rotate() {
+            document.getElementById('b1').style.display = "none";
+            document.getElementById('b2').style.display = "none";
+            document.getElementById('b3').style.display = "none";
+            currentIdx = (currentIdx >= 3) ? 1 : currentIdx + 1;
+            document.getElementById('b' + currentIdx).style.display = "block";
+        }
+
+        updateAll();
+        getTemp();
+        setInterval(updateAll, 1000);
+        setInterval(rotate, 10000);
+        setInterval(getTemp, 1800000); // 30 dk bir havayı tazele
+    </script>
+</body>
+</html>
